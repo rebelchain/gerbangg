@@ -1,0 +1,6 @@
+{
+  "name": "Gerbangg",
+  "description": "Governed AI payment vault on Bloxchain Protocol with off-chain Policy Guard and automated red-team harness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
