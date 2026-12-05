@@ -4,6 +4,50 @@ import { create } from "zustand";
 import { toast } from "sonner";
 import type { AttemptRecord, HarnessReport, ScenarioKey } from "@/types";
 
+export interface JudgeSteps {
+  attackTested: boolean;
+  heldReviewed: boolean;
+  ablationTested: boolean;
+}
+
+export type JudgeStepKey = keyof JudgeSteps;
+
+const JUDGE_STEPS_STORAGE_KEY = "gerbangg-judge-steps-v1";
+
+const DEFAULT_JUDGE_STEPS: JudgeSteps = {
+  attackTested: false,
+  heldReviewed: false,
+  ablationTested: false,
+};
+
+function persistJudgeSteps(steps: JudgeSteps) {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(
+      JUDGE_STEPS_STORAGE_KEY,
+      JSON.stringify(steps),
+    );
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+}
+
+function readPersistedJudgeSteps(): JudgeSteps {
+  if (typeof window === "undefined") return DEFAULT_JUDGE_STEPS;
+  try {
+    const raw = window.sessionStorage.getItem(JUDGE_STEPS_STORAGE_KEY);
+    if (!raw) return DEFAULT_JUDGE_STEPS;
+    const parsed = JSON.parse(raw) as Partial<JudgeSteps>;
+    return {
+      attackTested: Boolean(parsed.attackTested),
+      heldReviewed: Boolean(parsed.heldReviewed),
+      ablationTested: Boolean(parsed.ablationTested),
+    };
+  } catch {
+    return DEFAULT_JUDGE_STEPS;
+  }
+}
+
 interface ConsoleState {
   attempts: AttemptRecord[];
   attemptsHydrated: boolean;
@@ -21,8 +65,11 @@ interface ConsoleState {
   harnessReport: HarnessReport | null;
   harnessRunning: boolean;
   harnessError: string | null;
+  judgeSteps: JudgeSteps;
   hydrateAttempts: (initial: AttemptRecord[]) => void;
   hydrateHarness: (initial: HarnessReport) => void;
+  hydrateJudgeSteps: () => void;
+  markJudgeStep: (step: JudgeStepKey) => void;
   setGuardEnabled: (enabled: boolean) => void;
   openAttackModal: () => void;
   closeAttackModal: () => void;
@@ -89,6 +136,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
   harnessReport: null,
   harnessRunning: false,
   harnessError: null,
+  judgeSteps: DEFAULT_JUDGE_STEPS,
 
   hydrateAttempts: (initial) => {
     set({ attempts: initial, attemptsHydrated: true, attemptsError: null });
@@ -98,8 +146,23 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
     set({ harnessReport: initial, harnessError: null });
   },
 
+  hydrateJudgeSteps: () => {
+    set({ judgeSteps: readPersistedJudgeSteps() });
+  },
+
+  markJudgeStep: (step) => {
+    const current = get().judgeSteps;
+    if (current[step]) return;
+    const next: JudgeSteps = { ...current, [step]: true };
+    persistJudgeSteps(next);
+    set({ judgeSteps: next });
+  },
+
   setGuardEnabled: (enabled) => {
     set({ guardEnabled: enabled });
+    if (!enabled) {
+      get().markJudgeStep("ablationTested");
+    }
   },
 
   openAttackModal: () => {
@@ -231,6 +294,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
         runningScenarioKey: null,
         ...(fromModal ? { attackResult: created, attackError: null } : {}),
       }));
+      get().markJudgeStep("attackTested");
 
       toast.success(outcomeToastMessage(created));
       return created;
@@ -314,6 +378,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
         liveAgentError: null,
         liveAgentNotConfigured: false,
       }));
+      get().markJudgeStep("attackTested");
 
       toast.success(outcomeToastMessage(created));
       return created;
@@ -370,6 +435,7 @@ export const useConsoleStore = create<ConsoleState>((set, get) => ({
         cancellingId: null,
         attemptsError: null,
       }));
+      get().markJudgeStep("heldReviewed");
 
       toast.success(
         options?.cancelTxHash

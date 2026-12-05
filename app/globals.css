@@ -1,40 +1,76 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @theme inline {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-main-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-text-main: #0f172a;
-  --color-border-main: #e2e8f0;
-  --color-brand: #2563eb;
-  --color-brand-hover: #1d4ed8;
-  --color-brand-light: #eff6ff;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display:
+    "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand & Accent */
+  --color-primary: #eb1600;
+  --color-primary-hover: #c91300;
+  --color-on-primary: #ffffff;
+  --color-brand-red: #ff3621;
+  --color-coral: #ff5f46;
+  --color-coral-soft: #ff9e94;
+  --color-eyebrow-red: #bd2b26;
+  --color-link: #016bc1;
+  --color-link-on-dark: #8acaff;
+  --color-mint: #9ed6c4;
+  --color-success: #00875c;
+
+  /* Alternating Band Surfaces */
+  --color-canvas: #ffffff;
+  --color-surface-warm: #f9f7f4;
+  --color-surface-stone: #eeede9;
+  --color-surface-ice: #edf2f8;
+  --color-navy-deep: #0b2026;
+  --color-navy-card: #162a31;
+  --color-navy-pill: #21353b;
+  --color-navy-panel: #143d4a;
+  --color-navy-teal: #1b5162;
+
+  /* Text & Hairlines */
+  --color-ink: #1b3139;
+  --color-ink-muted: #5a6f77;
+  --color-ink-subtle: #90a5b1;
+  --color-ink-pale: #c4ccd6;
+  --color-hairline: #dce0e2;
+  --color-input-border: #86989e;
+
+  /* Navy-Tinted Elevation */
+  --shadow-db-1: 0 4px 15px 0 rgba(27, 49, 57, 0.13);
+  --shadow-db-2:
+    0 9px 13px 0 rgba(27, 49, 57, 0.035), 0 4px 8px 0 rgba(27, 49, 57, 0.04);
+  --shadow-db-3:
+    0 2px 3px 0 rgba(27, 49, 57, 0.04), 0 12px 24px 0 rgba(27, 49, 57, 0.07),
+    0 32px 64px 0 rgba(27, 49, 57, 0.06);
 }
 
 @layer base {
   html {
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #ffffff;
+    color: #1b3139;
     color-scheme: light;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #ffffff;
+    color: #1b3139;
     font-family: var(--font-sans);
-    letter-spacing: 0.005em;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
+    font-weight: 500;
     text-wrap: balance;
   }
 }
