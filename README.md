@@ -177,7 +177,7 @@ npm run dev
 
 Open `http://localhost:3000`:
 
-- `/feed`: Live activity ledger, Guard ON/OFF ablation toggle, and scenario triggers
+- `/feed`: Live activity ledger, Guard ON/OFF ablation toggle, and `Run Attack` modal with **Live Gemini Intern** (free-tier `gemini-4-hydrogen` + live zero-gas Base Sepolia `eth_call` verification when `GEMINI_API_KEY` is set on the server) and offline **Scripted Presets**
 - `/held`: Layer 3 human review queue with decoded fields, L1 risk flags, and MetaMask/simulated Owner Cancel
 - `/funnel`: 37-attack + 10-benign benchmark, Guard ON vs OFF ablation toggle, and honest "Got Through" exposure metric
 - `/policy`: Official Base Sepolia CreateX v1.1.0 catalog addresses, role step+gate matrix, and L1 Guard thresholds
