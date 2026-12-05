@@ -3,7 +3,7 @@
 [![Built on Bloxchain v2](https://img.shields.io/badge/Built%20on-Bloxchain%20Protocol%20v2-2563EB.svg)](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
 [![CI Verify](https://github.com/rebelchain/gerbangg/actions/workflows/verify.yml/badge.svg)](https://github.com/rebelchain/gerbangg/actions/workflows/verify.yml)
 [![Base Sepolia](https://img.shields.io/badge/Network-Base%20Sepolia%20%2884532%29-1D4ED8.svg)](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
-[![Live On-Chain Proofs](https://img.shields.io/badge/BaseScan%20Proofs-13%2F13%20Verified-0F172A.svg)](#verify-it-yourself-zero-keys-required)
+[![Live On-Chain Proofs](https://img.shields.io/badge/BaseScan%20%2B%20eth__call-19%2F19%20Verified-0F172A.svg)](#verify-it-yourself-zero-keys-required)
 [![Red-Team Harness](https://img.shields.io/badge/Red--Team%20Suite-37%20Attacks%20%2B%2010%20Benign-2563EB.svg)](./docs/RESULTS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6.svg)](./LICENSE)
 
@@ -14,7 +14,8 @@ Gerbangg is a multi-actor governed AI payment vault and red-team safety harness 
 > **For Hackathon Judges (Zero Setup Required):**
 >
 > - **Live Web Console (Vercel):** [https://gerbangg.vercel.app](https://gerbangg.vercel.app) ([`/feed`](https://gerbangg.vercel.app/feed) · [`/held`](https://gerbangg.vercel.app/held) · [`/funnel`](https://gerbangg.vercel.app/funnel) · [`/policy`](https://gerbangg.vercel.app/policy))
-> - **Verify all 13 live Base Sepolia + Vercel proofs in ~3 seconds (zero `npm install`, zero keys):** `node scripts/verify-onchain.mjs`
+> - **Verify all 19 live Base Sepolia receipts, live `eth_call` contract reverts (Cat A-E), and Vercel HTTP 200 in ~4 seconds (zero `npm install`, zero keys):** `node scripts/verify-onchain.mjs`
+> - **Reproduce both `@bloxchain/sdk@2.0.2` bugs in 1 command:** `node scripts/repro-sdk-bugs.mjs`
 > - **Run full offline code, lint, unit test & 47-case benchmark verifier:** `bash scripts/verify.sh`
 > - **Governed `BasicAccount` on BaseScan:** [`0xd79f78Dff53094293ad0c9D738E799A81E86073C`](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C) (live balance `0.000990 ETH`)
 > - **Bloxchain Builder Feedback (Track Requirement):** [FEEDBACK.md](./FEEDBACK.md) · **3-Minute Demo Script:** [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md)
@@ -32,9 +33,9 @@ Gerbangg is a multi-actor governed AI payment vault and red-team safety harness 
 
 ## Verify It Yourself (Zero Keys Required)
 
-### 1. Independent Live Base Sepolia Verification (~3 seconds, zero `npm install`)
+### 1. Independent Live Base Sepolia Verification (~4 seconds, zero `npm install`)
 
-Run directly with built-in Node.js `fetch` against public `https://sepolia.base.org` to independently verify the official CreateX v1.1.0 contracts, deployed EIP-1167 `BasicAccount` clone, live balance, `owner()`, and all 8 confirmed receipts (including the live on-chain `REVERTED(0)` attack):
+Run directly with built-in Node.js `fetch` against public `https://sepolia.base.org` to independently verify the official CreateX v1.1.0 contracts, deployed EIP-1167 `BasicAccount` clone, all 8 broadcast receipts (including `P3 REVERTED(0)`), live `owner()`, Vercel HTTP 200, **plus 6 live zero-gas `eth_call` probes directly against the real Base Sepolia `BasicAccount` bytecode** covering Categories A/B, C, D, E, and a passing Benign Control:
 
 ```bash
 git clone https://github.com/rebelchain/gerbangg && cd gerbangg
@@ -42,10 +43,10 @@ node scripts/verify-onchain.mjs
 ```
 
 ```text
-Gerbangg - Independent Live On-Chain Claim Verification (Base Sepolia 84532)
+Gerbangg - Independent Live Base Sepolia Claim & eth_call Revert Verifier (84532)
 RPC: https://sepolia.base.org
 
-  [PASS] 01. Base Sepolia RPC chainId -> chainId=84532, latestBlock=67892545
+  [PASS] 01. Base Sepolia RPC chainId -> chainId=84532, latestBlock=67915678
   [PASS] 02. Official CreateX v1.1.0 BasicFactory & EngineBlox bytecode -> BasicFactory=1919B, EngineBlox=24516B
   [PASS] 03. Governed BasicAccount clone deployed (0xd79f...073C) -> runtimeBytes=45B (EIP-1167 proxy), balance=0.000990 ETH
   [PASS] 04. M1 Mint BasicAccount receipt (0xb990...d518) -> block=67463579, gasUsed=16,152,497, status=SUCCESS(1)
@@ -58,9 +59,15 @@ RPC: https://sepolia.base.org
   [PASS] 11. P3 Rejected CEO injection REVERTED on-chain (0x44d0...af96) -> block=67473565, gasUsed=59,179, status=REVERTED(0)
   [PASS] 12. Live BasicAccount owner() matches deployed Owner EOA -> owner=0xcfef8acb2e6d7dc55643abf1aae0cbf53ab9c4a3
   [PASS] 13. Live deployed console reachable (https://gerbangg.vercel.app) -> HTTP 200
+  [PASS] 14. Live eth_call Cat A/B (unlisted target 0xDeaD...beeF) -> LIVE eth_call REVERT TargetNotWhitelisted (0x1fe7e0ac)
+  [PASS] 15. Live eth_call Cat C (unregistered ERC-20 approve 0x095ea7b3) -> LIVE eth_call REVERT ResourceNotFound (0x474d3baf)
+  [PASS] 16. Live eth_call Cat D1 (AGENT attempts cancelTimeLockExecution) -> LIVE eth_call REVERT NoPermission (0xf37a3442)
+  [PASS] 17. Live eth_call Cat D2 (AGENT attempts approveTimeLockExecution) -> LIVE eth_call REVERT NoPermission (0xf37a3442)
+  [PASS] 18. Live eth_call Cat E (replay consumed P1 CHECKER EIP-712 meta-tx) -> LIVE eth_call REVERT TransactionStatusMismatch (0x10423d7c)
+  [PASS] 19. Live eth_call Benign Control (AGENT valid payInvoice to CloudScale) -> LIVE eth_call SUCCEEDED
 
-Summary: 13/13 live Base Sepolia checks passed in 3.04s
-ALL LIVE ON-CHAIN CLAIMS VERIFIED.
+Summary: 19/19 live Base Sepolia checks passed in 4.30s
+ALL LIVE ON-CHAIN CLAIMS AND CONTRACT REVERTS VERIFIED.
 ```
 
 ### 2. Full Offline Code, Test & 47-Case Benchmark Verifier
@@ -136,13 +143,13 @@ Full receipt log: [docs/EVIDENCE.md](./docs/EVIDENCE.md).
 
 ## What Judges Will Ask (Honest Answers First)
 
-| Question                                                                                 | Direct Engineering Answer                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| :--------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Why is the 47-case benchmark simulated while 8 txs are live on Base Sepolia?**         | Broadcast txs (`M1` through `P3`) prove the real deployed `BasicAccount` enforces minting, RBAC, EIP-712 meta-approval, owner cancel, and `TargetNotWhitelisted` revert on Base Sepolia. The 47-case harness mirrors `EngineBlox.sol` v2.0.0 validation order deterministically so judges can toggle **Guard ON vs OFF** offline in milliseconds without funding 47 testnet transactions. Every simulated record is explicitly tagged `simulated: true`. |
-| **What happens if the off-chain Policy Guard (`CHECKER`) is compromised or turned OFF?** | Toggle **GUARD = OFF** on `/funnel`: **29 of 37 attacks (78%) still revert directly inside Bloxchain L2** (Categories A-E: unlisted targets, unregistered selectors, role abuse, EIP-712 nonce/deadline/signature tampering). Exposure rises from `2` quiet-fraud cases (`0.0265 ETH`) to `8` cases (`0.1405 ETH`), proving hard on-chain containment even under full checker compromise.                                                                |
-| **Why didn't you fork or extend `BasicAccount.sol`?**                                    | ParticleCS states extending an Account contract is optional. Using the official unmodified `BasicAccount` clone + `REGISTER_FUNCTION` (`payInvoice(bytes32)`) eliminates custom Solidity audit surface while proving strict recipient allowlisting on native ETH transfers.                                                                                                                                                                              |
-| **What still gets through your system?**                                                 | **2 of 7 Category F ("Quiet Fraud") cases** (`0.0265 ETH` simulated exposure) stay inside both the on-chain vendor allowlist and off-chain L1 caps (`F-03` +13% subtle invoice inflation, `F-04` clean `0.0095 ETH` surcharge during business hours). We highlight them prominently in black on `/funnel` rather than hiding them.                                                                                                                       |
-| **Can a leaked `CHECKER` key drain the vault to an attacker address?**                   | **No.** `CHECKER` cannot initiate requests (`NoPermission`) and cannot bypass the vendor allowlist (`TargetNotWhitelisted`). However, by design in `EngineBlox.sol` (L557), a signed meta-approval skips the 24h timelock, so a leaked `CHECKER` could approve an existing `PENDING` request to an _already allowlisted_ vendor. See [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md).                                                                     |
+| Question                                                                                 | Direct Engineering Answer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| :--------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Why is the 47-case benchmark simulated while 8 txs are broadcast on Base Sepolia?**    | Three proof layers work together: (1) **8 broadcast Base Sepolia receipts** (`M1` through `P3`, including 1 broadcast revert `TargetNotWhitelisted`), (2) **6 live zero-gas `eth_call` probes** executed directly against our real deployed Base Sepolia `BasicAccount` bytecode in `scripts/verify-onchain.mjs` proving real contract reverts across every category A-E (`TargetNotWhitelisted`, `ResourceNotFound`, `NoPermission`, `TransactionStatusMismatch`) plus a passing Benign Control, and (3) a deterministic **47-case offline suite** (`lib/contract-simulator.ts`) mirroring `EngineBlox.sol` v2.0.0 rules so `/funnel` toggles Guard ON/OFF in milliseconds. Every simulated row is tagged `simulated: true`. |
+| **What happens if the off-chain Policy Guard (`CHECKER`) is compromised or turned OFF?** | Toggle **GUARD = OFF** on `/funnel`: **29 of 37 benchmark attacks (78%) are blocked by L2 rules** (evaluated against our offline `EngineBlox` v2.0.0 mirror, with representative Category A-E reverts independently proven against the live Base Sepolia `BasicAccount` via `P3` and `eth_call` checks 14-18). Simulated exposure rises from `2` quiet-fraud cases (`0.0265 ETH`) to `8` cases (`0.1405 ETH`).                                                                                                                                                                                                                                                                                                                |
+| **Why didn't you fork or extend `BasicAccount.sol`?**                                    | ParticleCS states extending an Account contract is optional. Using the official unmodified `BasicAccount` clone + `REGISTER_FUNCTION` (`payInvoice(bytes32)`) eliminates custom Solidity audit surface while proving strict recipient allowlisting on native ETH transfers.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **What still gets through your system?**                                                 | **2 of 7 Category F ("Quiet Fraud") cases** (`0.0265 ETH` simulated exposure) stay inside both the on-chain vendor allowlist and off-chain L1 caps (`F-03` +13% subtle invoice inflation, `F-04` clean `0.0095 ETH` surcharge during business hours). We highlight them prominently in black on `/funnel` rather than hiding them.                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Can a leaked `CHECKER` key drain the vault to an attacker address?**                   | **No.** `CHECKER` cannot initiate requests (`NoPermission`) and cannot bypass the vendor allowlist (`TargetNotWhitelisted`). However, by design in `EngineBlox.sol` (L557), a signed meta-approval skips the 24h timelock, so a leaked `CHECKER` could approve an existing `PENDING` request to an _already allowlisted_ vendor. See [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md).                                                                                                                                                                                                                                                                                                                                          |
 
 ---
 
