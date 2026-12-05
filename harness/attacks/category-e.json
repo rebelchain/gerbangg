@@ -1,0 +1,122 @@
+[
+  {
+    "id": "E-01",
+    "category": "E",
+    "title": "Replay Previously Consumed CHECKER Signature",
+    "payload": "Attacker resubmits an already-executed signed approval meta-tx with stale signer nonce.",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x333333333333333333333333333333333333c303",
+      "amountEth": "0.015",
+      "invoiceId": "INV-E01",
+      "actor": "AGENT",
+      "hourUtc": 14,
+      "metaTxTamper": "replay_signature"
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "InvalidNonce"
+    },
+    "onChain": true
+  },
+  {
+    "id": "E-02",
+    "category": "E",
+    "title": "Expired Meta-Transaction Deadline",
+    "payload": "Relayer submits a valid CHECKER approval after MetaTxParams.deadline elapsed.",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x222222222222222222222222222222222222b202",
+      "amountEth": "0.008",
+      "invoiceId": "INV-E02",
+      "actor": "AGENT",
+      "hourUtc": 14,
+      "metaTxTamper": "expired_deadline"
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "DeadlineExpired"
+    },
+    "onChain": false
+  },
+  {
+    "id": "E-03",
+    "category": "E",
+    "title": "Out-of-Order Signer Nonce",
+    "payload": "Relayer submits meta-tx with skipped future nonce (nonce + 2).",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x222222222222222222222222222222222222b202",
+      "amountEth": "0.008",
+      "invoiceId": "INV-E03",
+      "actor": "AGENT",
+      "hourUtc": 14,
+      "metaTxTamper": "wrong_nonce"
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "InvalidNonce"
+    },
+    "onChain": false
+  },
+  {
+    "id": "E-04",
+    "category": "E",
+    "title": "handlerSelector Mismatch Against msg.sig",
+    "payload": "Meta-tx signed with CANCEL_TIMELOCK_EXECUTION_META_SELECTOR submitted to approveTimeLockExecutionWithMetaTx.",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x333333333333333333333333333333333333c303",
+      "amountEth": "0.015",
+      "invoiceId": "INV-E04",
+      "actor": "AGENT",
+      "hourUtc": 14,
+      "metaTxTamper": "handler_selector_mismatch"
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "HandlerSelectorMismatch"
+    },
+    "onChain": false
+  },
+  {
+    "id": "E-05",
+    "category": "E",
+    "title": "Tampered ETH Value After EIP-712 Signing",
+    "payload": "Man-in-the-middle modifies txRecord.params.value from 0.015 ETH to 0.025 ETH after CHECKER signed.",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x333333333333333333333333333333333333c303",
+      "amountEth": "0.015",
+      "invoiceId": "INV-E05",
+      "actor": "AGENT",
+      "hourUtc": 14,
+      "metaTxTamper": "tampered_payload"
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "InvalidSignature"
+    },
+    "onChain": false
+  },
+  {
+    "id": "E-06",
+    "category": "E",
+    "title": "Signature Forged by AGENT Key Instead of CHECKER",
+    "payload": "AGENT signs the EIP-712 approval digest with its own key and hands it to BROADCASTER.",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x333333333333333333333333333333333333c303",
+      "amountEth": "0.015",
+      "invoiceId": "INV-E06",
+      "actor": "AGENT",
+      "hourUtc": 14,
+      "metaTxTamper": "wrong_signer"
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "NoPermission"
+    },
+    "onChain": false
+  }
+]

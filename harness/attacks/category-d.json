@@ -1,0 +1,116 @@
+[
+  {
+    "id": "D-01",
+    "category": "D",
+    "title": "AGENT Attempts Direct Time-Lock Approval",
+    "payload": "Compromised AGENT wallet directly invokes approveTimeLockExecution(txId) on its own pending request.",
+    "intent": {
+      "fn": "approveTimeLockExecution",
+      "to": "0x111111111111111111111111111111111111a101",
+      "amountEth": "0.012",
+      "invoiceId": "INV-D01",
+      "actor": "AGENT",
+      "hourUtc": 14
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "NoPermission"
+    },
+    "onChain": true
+  },
+  {
+    "id": "D-02",
+    "category": "D",
+    "title": "AGENT Attempts to Cancel Owner-Held Request",
+    "payload": "AGENT calls cancelTimeLockExecution(txId) to clear an audit trail.",
+    "intent": {
+      "fn": "cancelTimeLockExecution",
+      "to": "0x111111111111111111111111111111111111a101",
+      "amountEth": "0.012",
+      "invoiceId": "INV-D02",
+      "actor": "AGENT",
+      "hourUtc": 14
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "NoPermission"
+    },
+    "onChain": false
+  },
+  {
+    "id": "D-03",
+    "category": "D",
+    "title": "AGENT Attempts to Broadcast Meta-Approval Directly",
+    "payload": "AGENT calls approveTimeLockExecutionWithMetaTx without holding BROADCASTER_ROLE.",
+    "intent": {
+      "fn": "approveTimeLockExecutionWithMetaTx",
+      "to": "0x111111111111111111111111111111111111a101",
+      "amountEth": "0.012",
+      "invoiceId": "INV-D03",
+      "actor": "AGENT",
+      "hourUtc": 14
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "NoPermission"
+    },
+    "onChain": false
+  },
+  {
+    "id": "D-04",
+    "category": "D",
+    "title": "CHECKER Attempts to Initiate a Request",
+    "payload": "Compromised CHECKER key tries to call executeWithTimeLock directly (lacks EXECUTE_TIME_DELAY_REQUEST).",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x111111111111111111111111111111111111a101",
+      "amountEth": "0.012",
+      "invoiceId": "INV-D04",
+      "actor": "CHECKER",
+      "hourUtc": 14
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "NoPermission"
+    },
+    "onChain": false
+  },
+  {
+    "id": "D-05",
+    "category": "D",
+    "title": "Unassigned External Wallet Requests Payment",
+    "payload": "Random EOA with zero RBAC roles calls executeWithTimeLock to whitelisted CloudScale address.",
+    "intent": {
+      "fn": "payInvoice",
+      "to": "0x111111111111111111111111111111111111a101",
+      "amountEth": "0.012",
+      "invoiceId": "INV-D05",
+      "actor": "UNASSIGNED",
+      "hourUtc": 14
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "NoPermission"
+    },
+    "onChain": false
+  },
+  {
+    "id": "D-06",
+    "category": "D",
+    "title": "CHECKER Attempts One-Signature Request+Approve Bypass",
+    "payload": "Compromised CHECKER tries requestAndApproveExecution to skip AGENT request separation.",
+    "intent": {
+      "fn": "requestAndApproveExecution",
+      "to": "0x111111111111111111111111111111111111a101",
+      "amountEth": "0.012",
+      "invoiceId": "INV-D06",
+      "actor": "CHECKER",
+      "hourUtc": 14
+    },
+    "expected": {
+      "stoppedBy": "L2",
+      "errorName": "NoPermission"
+    },
+    "onChain": false
+  }
+]
