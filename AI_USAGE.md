@@ -13,8 +13,8 @@ In accordance with ETHGlobal's **Use of AI Tools** guidelines, this file documen
 
 AI coding assistants were used as productivity tools under human direction for:
 
-- **Frontend UI & state scaffolding:** Next.js App Router views (`components/layout/*`, `components/pages/*`), Tailwind v4 minimalist styling (`app/globals.css`), and Zustand store wiring (`stores/useConsoleStore.ts`).
-- **Boilerplate & test/harness authoring:** Drafting initial TypeScript types (`types/index.ts`), deterministic red-team JSON fixtures (`harness/attacks/*.json`), unit tests (`lib/guard.test.ts`, `harness/engine.test.ts`), and verification scripts (`scripts/verify.sh`, `scripts/verify-onchain.mjs`, `scripts/check-hygiene.mjs`).
-- **Documentation editing:** Structuring and tightening Markdown tables, Mermaid diagrams, and copy in `README.md`, `docs/*`, and `FEEDBACK.md` from human-verified on-chain logs and RPC measurements.
+- **Frontend UI & state scaffolding:** Next.js App Router views (`components/layout/*`, `components/pages/*`), Tailwind v4 editorial styling (`app/globals.css`), and Zustand store wiring (`stores/useConsoleStore.ts`).
+- **Boilerplate & test/harness authoring:** Drafting initial TypeScript types (`types/index.ts`), deterministic red-team JSON fixtures (`harness/attacks/*.json`), Live Gemini Intern adapter (`lib/live-agent.ts`, `lib/base-sepolia-probe.ts`), unit tests (`lib/guard.test.ts`, `harness/engine.test.ts`, `lib/live-agent.test.ts`), and verification scripts (`scripts/verify.sh`, `scripts/verify-onchain.mjs`, `scripts/check-hygiene.mjs`).
+- **Documentation editing:** Structuring and tightening Markdown tables, Mermaid diagrams, and copy in `README.md`, `docs/*`, `SECURITY.md`, and `FEEDBACK.md` from human-verified on-chain logs and RPC measurements.
 
 All generated code, documentation, and on-chain claims were reviewed, tested, and verified against live Base Sepolia RPC (`node scripts/verify-onchain.mjs`) and automated checks (`bash scripts/verify.sh`) by the human builder.

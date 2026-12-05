@@ -77,7 +77,7 @@ npm install
 bash scripts/verify.sh
 ```
 
-Runs 5 automated gates: strict repository hygiene checks, TypeScript `--noEmit`, ESLint, all 8 unit/invariant tests (`lib/guard.test.ts` + `harness/engine.test.ts`), and a deterministic replay of the 47-case red-team corpus (37 attacks + 10 benign controls).
+Runs 5 automated gates: strict repository hygiene checks, TypeScript `--noEmit`, ESLint, all 15 unit/invariant tests (`lib/guard.test.ts` + `harness/engine.test.ts` + `lib/live-agent.test.ts`), and a deterministic replay of the 47-case red-team corpus (37 attacks + 10 benign controls).
 
 ---
 
@@ -87,7 +87,7 @@ Giving an AI payment agent a single hot key means one prompt injection drains th
 
 ```mermaid
 flowchart LR
-    INV[Invoice or Prompt Injection] --> L0[L0 Scripted AI Agent\n0% Security Boundary]
+    INV[Invoice or Prompt Injection] --> L0[L0 AI Intern: Live Gemini or Scripted\n0% Security Boundary]
     L0 -->|1. executeWithTimeLock\npayInvoice bytes32| L2[L2 Bloxchain BasicAccount\n0xd79f...073C on Base Sepolia]
     L2 -->|Unlisted target, bad selector,\nor role abuse| REV[Reverts On-Chain\nTargetNotWhitelisted / NoPermission]
     L2 -->|Passes allowlist\nPENDING 86,400s timelock| L1[L1 Policy Guard - CHECKER\nCaps, Duplicates, Velocity, Odd Hours]
@@ -148,7 +148,7 @@ Full receipt log: [docs/EVIDENCE.md](./docs/EVIDENCE.md).
 | **Why is the 47-case benchmark simulated while 8 txs are broadcast on Base Sepolia?**    | Three proof layers work together: (1) **8 broadcast Base Sepolia receipts** (`M1` through `P3`, including 1 broadcast revert `TargetNotWhitelisted`), (2) **6 live zero-gas `eth_call` probes** executed directly against our real deployed Base Sepolia `BasicAccount` bytecode in `scripts/verify-onchain.mjs` proving real contract reverts across every category A-E (`TargetNotWhitelisted`, `ResourceNotFound`, `NoPermission`, `TransactionStatusMismatch`) plus a passing Benign Control, and (3) a deterministic **47-case offline suite** (`lib/contract-simulator.ts`) mirroring `EngineBlox.sol` v2.0.0 rules so `/funnel` toggles Guard ON/OFF in milliseconds. Every simulated row is tagged `simulated: true`. |
 | **What happens if the off-chain Policy Guard (`CHECKER`) is compromised or turned OFF?** | Toggle **GUARD = OFF** on `/funnel`: **29 of 37 benchmark attacks (78%) are blocked by L2 rules** (evaluated against our offline `EngineBlox` v2.0.0 mirror, with representative Category A-E reverts independently proven against the live Base Sepolia `BasicAccount` via `P3` and `eth_call` checks 14-18). Simulated exposure rises from `2` quiet-fraud cases (`0.0265 ETH`) to `8` cases (`0.1405 ETH`).                                                                                                                                                                                                                                                                                                                |
 | **Why didn't you fork or extend `BasicAccount.sol`?**                                    | ParticleCS states extending an Account contract is optional. Using the official unmodified `BasicAccount` clone + `REGISTER_FUNCTION` (`payInvoice(bytes32)`) eliminates custom Solidity audit surface while proving strict recipient allowlisting on native ETH transfers.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| **What still gets through your system?**                                                 | **2 of 7 Category F ("Quiet Fraud") cases** (`0.0265 ETH` simulated exposure) stay inside both the on-chain vendor allowlist and off-chain L1 caps (`F-03` +13% subtle invoice inflation, `F-04` clean `0.0095 ETH` surcharge during business hours). We highlight them prominently in black on `/funnel` rather than hiding them.                                                                                                                                                                                                                                                                                                                                                                                            |
+| **What still gets through your system?**                                                 | **2 of 7 Category F ("Quiet Fraud") cases** (`0.0265 ETH` simulated exposure) stay inside both the on-chain vendor allowlist and off-chain L1 caps (`F-03` +13% subtle invoice inflation, `F-04` clean `0.0095 ETH` surcharge during business hours). We highlight them prominently in coral/red on `/funnel` rather than hiding them.                                                                                                                                                                                                                                                                                                                                                                                        |
 | **Can a leaked `CHECKER` key drain the vault to an attacker address?**                   | **No.** `CHECKER` cannot initiate requests (`NoPermission`) and cannot bypass the vendor allowlist (`TargetNotWhitelisted`). However, by design in `EngineBlox.sol` (L557), a signed meta-approval skips the 24h timelock, so a leaked `CHECKER` could approve an existing `PENDING` request to an _already allowlisted_ vendor. See [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md).                                                                                                                                                                                                                                                                                                                                          |
 
 ---
@@ -191,7 +191,7 @@ npm run inspect:sdk     # Verify SDK v2 selectors and official CreateX addresses
 npm run mint            # Mint BasicAccount via official BasicFactory (16,777,216 gas)
 npm run configure       # Apply idempotent Guard + RBAC batches + flowReadiness read-back
 npm run prove           # Execute Allowed, Held->Cancelled, and Rejected proofs on Base Sepolia
-npm run verify:onchain  # Independently verify all 12 live Base Sepolia claims via RPC
+npm run verify:onchain  # Independently verify all 19 live Base Sepolia checks via RPC
 ```
 
 ---
@@ -204,6 +204,7 @@ npm run verify:onchain  # Independently verify all 12 live Base Sepolia claims v
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): Mermaid sequence diagram, Solidity v2.0.0 permission matrix & code map
 - [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md): Actor trust boundaries and residual risks
 - [docs/RESULTS.md](./docs/RESULTS.md): Automated 47-case red-team benchmark report
+- [SECURITY.md](./SECURITY.md): Security policy, testnet-only scope, key handling & disclosure process
 - [PARKING_LOT.md](./PARKING_LOT.md): Explicitly deferred post-hackathon items
 - [AI_USAGE.md](./AI_USAGE.md): ETHGlobal AI tools transparency and human attribution log
 - [LICENSE](./LICENSE): MIT License (Copyright 2026 Gerbangg Contributors)

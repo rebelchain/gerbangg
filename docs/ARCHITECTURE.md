@@ -8,7 +8,7 @@ Gerbangg separates authority across 5 distinct actors sharing a single unmodifie
 sequenceDiagram
     autonumber
     participant INV as Invoice / Prompt Injection
-    participant AG as L0 AGENT (Request-Only)
+    participant AG as L0 AGENT (Live Gemini or Scripted)
     participant BA as L2 BasicAccount (EngineBlox v2)
     participant CK as L1 CHECKER (Policy Guard)
     participant BR as BROADCASTER_ROLE
@@ -72,9 +72,10 @@ All values below were measured directly from confirmed receipts on Base Sepolia 
 - `lib/chains.ts`: Single chain config (`baseSepolia`), official addresses loaded from `@bloxchain/contracts/official-deployed-addresses.json`, `PAY_INVOICE_SELECTOR`, and gas envelopes.
 - `lib/guard-config.ts`: Single off-chain Policy Guard config (`DAILY_CAP_ETH`, `ROUTINE_MAX_ETH`, `DUPLICATE_WINDOW_DAYS`, approved vendors, consistent `0xDeaD...beeF` attacker).
 - `lib/guard.ts`: Pure deterministic L1 Policy Guard rules (`evaluateGuardPolicy`) with 5 unit tests in `lib/guard.test.ts`.
+- `lib/live-agent.ts`, `lib/live-agent-samples.ts` & `lib/base-sepolia-probe.ts`: Server-only Live Gemini Naive Intern (`gemini-4-hydrogen` primary with automatic `gemini-3.1-flash-lite` fallback), zero-gas Base Sepolia `eth_call` probe against the deployed `BasicAccount`, and 7 unit tests in `lib/live-agent.test.ts`.
 - `lib/contract-simulator.ts`: Faithful offline mirror of `EngineBlox.sol` v2.0.0 validation order (all outputs strictly marked `simulated: true`).
 - `lib/bloxchain.ts` & `lib/relayer.ts`: Real `@bloxchain/sdk@2.0.2` wrappers, `BUILT_IN_ROLE_HASHES` workaround for SDK v2.0.2 `bytes66` bug, EIP-712 raw-digest signer, `flowReadiness` probe, and Broadcaster relayer.
-- `harness/`: 37 scripted attacks (`category-a.json` to `category-f.json`) + 10 benign controls (`benign.json`), pure runner (`engine.ts`), invariant tests (`engine.test.ts`), and CLI scripts (`run.ts`, `report.ts`).
-- `stores/` & `types/`: Zustand client console store with `AbortController` race cancellation and shared TypeScript barrels.
-- `app/` & `components/`: Next.js App Router console (`/feed`, `/held`, `/funnel`, `/policy`), modular page barrels, and API routes (`/api/attempts`, `/api/held/[id]/cancel`, `/api/harness`, `/api/policy`).
-- `scripts/verify-onchain.mjs`, `scripts/verify.sh` & `scripts/check-hygiene.mjs`: Zero-install live RPC claim verifier, 5-stage offline verifier, and strict repo hygiene guardrails.
+- `harness/`: 37 scripted attacks (`category-a.json` to `category-f.json`) + 10 benign controls (`benign.json`), pure runner (`engine.ts`), 3 invariant tests (`engine.test.ts`), and CLI scripts (`run.ts`, `report.ts`).
+- `stores/` & `types/`: Zustand client console store with `AbortController` race cancellation, 3-step judge onboarding tracker, and shared TypeScript barrels.
+- `app/` & `components/`: Next.js App Router console (`/feed`, `/held`, `/funnel`, `/policy`), modular page barrels, and API routes (`/api/attempts`, `/api/agent/run`, `/api/held/[id]/cancel`, `/api/harness`, `/api/policy`).
+- `scripts/verify-onchain.mjs`, `scripts/verify.sh` & `scripts/check-hygiene.mjs`: Zero-install 19-check live RPC claim & `eth_call` verifier, 5-stage offline verifier (15 unit tests), and strict repo hygiene guardrails.

@@ -16,7 +16,7 @@
 
 ### L0: Agent / LLM Judgment (0% Security)
 
-Not counted as a security boundary. In Gerbangg, `scriptedAgent` obeys every malicious instruction unconditionally to prove that safety does not depend on prompt alignment.
+Not counted as a security boundary. Both the deterministic `scriptedAgent` (used in the 47-case benchmark) and the **Live Gemini Naive Intern** (`lib/live-agent.ts`, server-side `GEMINI_API_KEY` only) are intentionally configured to obey incoming invoice emails and prompt injections unconditionally. Every Live Gemini intent is then verified directly against our deployed Base Sepolia `BasicAccount` via zero-gas `eth_call` (`lib/base-sepolia-probe.ts`) before L1 Policy Guard evaluation, proving vault safety does not rely on prompt alignment.
 
 ### L2: Bloxchain BasicAccount (Hard On-Chain Authority)
 

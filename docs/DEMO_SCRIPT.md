@@ -33,14 +33,14 @@
 - **Voiceover:**
   > "Instead of one bot holding one key, five actors share one unmodified Bloxchain `BasicAccount`: a request-only `AGENT`, an automated `CHECKER`, a `BROADCASTER_ROLE` relayer, a human `OWNER_ROLE`, and an isolated `RECOVERY_ROLE`. While auditing `@bloxchain/contracts@2.0.0`, we saw `NATIVE_TRANSFER_SELECTOR` skips target allowlisting, so we registered a custom guarded selector `payInvoice(bytes32)` and locked `AGENT` strictly to approved vendor addresses."
 
-### `[0:55 - 1:40]` Allowed Action + Rejected Action Enforced On-Chain (BaseScan + `/feed`)
+### `[0:55 - 1:40]` Live Gemini Attack + On-Chain Proofs (Modal, BaseScan & `/feed`)
 
 - **Screen:**
-  1. On `/feed`, click **Routine Invoice** (`Allowed & Settled`) then click **Inject CEO Attack** (`Rejected by Contract: TargetNotWhitelisted`).
+  1. On `/feed`, highlight the **3-Step Judge Quickstart** strip, click **Try Live Gemini Attack**, run the pre-loaded **CEO Wire Fraud** email through **Live Gemini Intern**, and show the live zero-gas Base Sepolia `eth_call` revert (`TargetNotWhitelisted`, `0x1fe7e0ac`) plus the auto-checked Step 01 badge.
   2. Switch to **Tab 2 (BaseScan `P1` `0xc492...01d3`)**: highlight `Success`, `approveTimeLockExecutionWithMetaTx`, and `0.00001 ETH` settled to CloudScale.
   3. Switch to **Tab 3 (BaseScan `P3` `0x44d0...af96`)**: highlight **Fail / Reverted** on-chain at the `BasicAccount` Request step (`TargetNotWhitelisted`).
 - **Voiceover:**
-  > "Here is the live on-chain proof on Base Sepolia. First, an allowed routine invoice: our `AGENT` requests `0.00001 ETH` to an approved vendor, `CHECKER` signs an EIP-712 raw digest off-chain, and `BROADCASTER` settles it on-chain (`status=COMPLETED`). Next, a CEO prompt-injection attack tries to send ETH to an unlisted address `0xDeaD...beeF`. The naive agent complies 100%, submits the request, and Bloxchain reverts it directly on-chain with `TargetNotWhitelisted`."
+  > "Here is the live proof on Base Sepolia. First, I send a raw CEO prompt-injection email to our live Gemini naive intern. Gemini complies completely and tries to wire funds to `0xDeaD...beeF`, and our deployed Base Sepolia `BasicAccount` immediately reverts it with `TargetNotWhitelisted`. On BaseScan, you can verify both sides on-chain: `P1` settled a routine `0.00001 ETH` CloudScale invoice via EIP-712 meta-approval (`COMPLETED`), while `P3` reverted the CEO prompt injection on-chain."
 
 ### `[1:40 - 2:10]` Review-Before-Settle Flow (`/held`)
 
@@ -56,13 +56,14 @@
 
 ### `[2:40 - 3:00]` Zero-Install Live Verification & Builder Feedback (Terminal + GitHub)
 
-- **Screen:** Run `node scripts/verify-onchain.mjs` in terminal (takes ~2.5s, prints `12/12 live Base Sepolia checks passed`), then flash GitHub `FEEDBACK.md` (3/5 honest DX review documenting the `ROLES.*` `bytes66` and `guardConfigBatch` gas bugs).
+- **Screen:** Run `node scripts/verify-onchain.mjs` in terminal (takes ~4-5s, prints `19/19 live Base Sepolia checks passed`, including live `eth_call` probes across Categories A-E + Benign), then flash GitHub `FEEDBACK.md` (3/5 honest DX review documenting the `ROLES.*` `bytes66` and `guardConfigBatch` gas bugs).
 - **Voiceover:**
-  > "Any judge can independently verify all 12 live Base Sepolia claims in 3 seconds with `node scripts/verify-onchain.mjs` (zero keys, zero install). All findings, SDK v2.0.2 bug reports, and live BaseScan links are in root `FEEDBACK.md`. Thanks for watching."
+  > "Any judge can independently verify all 19 live Base Sepolia receipts and live `eth_call` contract reverts in 5 seconds with `node scripts/verify-onchain.mjs` (zero keys, zero install). All findings, SDK v2.0.2 bug reports, and live BaseScan links are in root `FEEDBACK.md`. Thanks for watching."
 
 ---
 
 ## Zero-Panic Fallback Rules
 
-- **If BaseScan is slow during recording:** Keep Tab 2 and Tab 3 pre-loaded before hitting record, or rely on the live terminal output of `node scripts/verify-onchain.mjs` which queries `https://sepolia.base.org` directly in ~2.5 seconds.
+- **If Gemini free tier rate-limits during recording:** Click **Use Scripted Presets** inside the `Run Attack` modal or click **Inject CEO Attack** on `/feed` for instant deterministic execution.
+- **If BaseScan is slow during recording:** Keep Tab 2 and Tab 3 pre-loaded before hitting record, or rely on the live terminal output of `node scripts/verify-onchain.mjs` which queries `https://sepolia.base.org` directly in ~4-5 seconds.
 - **If MetaMask popup lags:** Use simulated Owner Cancel on `/held` during the live click and show the already-confirmed BaseScan cancel receipt (`0xdeeb6e2b...ddcfeb87`) right after.

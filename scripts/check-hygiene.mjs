@@ -51,6 +51,7 @@ for (const rel of scratchPaths) {
 const docFiles = [
   "README.md",
   "FEEDBACK.md",
+  "SECURITY.md",
   "AI_USAGE.md",
   "PARKING_LOT.md",
   "docs/ARCHITECTURE.md",
