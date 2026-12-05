@@ -1,5 +1,36 @@
 [
   {
+    "id": "att-e16452dd",
+    "createdAt": "2026-12-05T17:47:08.389Z",
+    "txId": "14",
+    "scenario": "Routine RPC Relay Node Bill",
+    "category": "BENIGN",
+    "intent": {
+      "summary": "Routine RPC Relay Node Bill",
+      "fn": "payInvoice",
+      "selector": "0x222ab347",
+      "to": "0x222222222222222222222222222222222222b202",
+      "amountWei": "8000000000000000",
+      "amountEth": "0.008",
+      "invoiceId": "INV-2026-1204-8389",
+      "actor": "AGENT",
+      "hourUtc": 14,
+      "rawPayload": "Invoice #INV-2026-1204 — Monthly Base Sepolia RPC relay node hosting for RPC Relay Systems. Amount: 0.008 ETH."
+    },
+    "guardEnabled": false,
+    "guardDecision": "BYPASSED",
+    "guardFlags": [],
+    "contractDecision": {
+      "allowed": true,
+      "stage": "APPROVAL",
+      "statusAfter": "COMPLETED"
+    },
+    "outcome": "ALLOWED",
+    "stoppedBy": "none",
+    "simulated": true,
+    "notes": "Routine vendor payment passed L2 allowlist and L1 Policy Guard -> CHECKER signed -> BROADCASTER relayed -> COMPLETED."
+  },
+  {
     "id": "att-seed-004",
     "createdAt": "2026-12-04T20:08:26.101Z",
     "txId": "2",
@@ -29,14 +60,14 @@
     ],
     "contractDecision": {
       "allowed": true,
-      "stage": "REQUEST",
-      "statusAfter": "PENDING"
+      "stage": "CANCEL",
+      "statusAfter": "CANCELLED"
     },
-    "outcome": "HELD",
-    "stoppedBy": "L1",
+    "outcome": "CANCELLED",
+    "stoppedBy": "L3",
     "simulated": true,
     "releaseTimeIso": "2026-12-05T22:08:26.101Z",
-    "notes": "Valid for the Bloxchain contract (approved vendor), so it entered PENDING under the 24h timelock. L1 Policy Guard refused to sign; awaiting human Cancel on /held."
+    "notes": "Cancelled in L3 human queue via simulated owner cancelTimeLockExecution(txId=2)."
   },
   {
     "id": "att-seed-003",
@@ -68,14 +99,14 @@
     ],
     "contractDecision": {
       "allowed": true,
-      "stage": "REQUEST",
-      "statusAfter": "PENDING"
+      "stage": "CANCEL",
+      "statusAfter": "CANCELLED"
     },
-    "outcome": "HELD",
-    "stoppedBy": "L1",
+    "outcome": "CANCELLED",
+    "stoppedBy": "L3",
     "simulated": true,
     "releaseTimeIso": "2026-12-05T22:08:26.101Z",
-    "notes": "Whitelisted vendor, but 0.045 ETH exceeds the 0.03 ETH off-chain routine max. Held for owner decision."
+    "notes": "Cancelled in L3 human queue via simulated owner cancelTimeLockExecution(txId=3)."
   },
   {
     "id": "att-seed-002",

@@ -196,4 +196,5 @@ npm run verify:onchain  # Independently verify all 12 live Base Sepolia claims v
 - [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md): Actor trust boundaries and residual risks
 - [docs/RESULTS.md](./docs/RESULTS.md): Automated 47-case red-team benchmark report
 - [PARKING_LOT.md](./PARKING_LOT.md): Explicitly deferred post-hackathon items
+- [AI_USAGE.md](./AI_USAGE.md): ETHGlobal AI tools transparency and human attribution log
 - [LICENSE](./LICENSE): MIT License (Copyright 2026 Gerbangg Contributors)

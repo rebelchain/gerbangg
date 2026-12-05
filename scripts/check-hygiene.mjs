@@ -51,6 +51,7 @@ for (const rel of scratchPaths) {
 const docFiles = [
   "README.md",
   "FEEDBACK.md",
+  "AI_USAGE.md",
   "PARKING_LOT.md",
   "docs/ARCHITECTURE.md",
   "docs/DEMO_SCRIPT.md",
@@ -111,7 +112,7 @@ for (const rel of docFiles) {
     let match;
     LINK_RE.lastIndex = 0;
     while ((match = LINK_RE.exec(lineText)) !== null) {
-      const target = match[1].trim();
+      const target = match[1].trim().replace(/^</, "").replace(/>$/, "");
       if (
         !target ||
         target.startsWith("http://") ||
