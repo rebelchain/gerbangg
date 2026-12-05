@@ -13,7 +13,8 @@
     "configure": "npx --yes tsx scripts/02-configure.ts",
     "prove": "npx --yes tsx scripts/03-prove.ts",
     "harness:run": "npx --yes tsx harness/run.ts",
-    "harness:report": "npx --yes tsx harness/report.ts"
+    "harness:report": "npx --yes tsx harness/report.ts",
+    "verify:onchain": "node scripts/verify-onchain.mjs"
   },
   "dependencies": {
     "@bloxchain/contracts": "2.0.0",

@@ -2,7 +2,7 @@
 
 [![Built on Bloxchain v2](https://img.shields.io/badge/Built%20on-Bloxchain%20Protocol%20v2-2563EB.svg)](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
 [![CI Verify](https://github.com/rebelchain/gerbangg/actions/workflows/verify.yml/badge.svg)](https://github.com/rebelchain/gerbangg/actions/workflows/verify.yml)
-[![Base Sepolia](<https://img.shields.io/badge/Network-Base%20Sepolia%20(84532)-1D4ED8.svg>)](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
+[![Base Sepolia](https://img.shields.io/badge/Network-Base%20Sepolia%20%2884532%29-1D4ED8.svg)](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
 [![Live On-Chain Proofs](https://img.shields.io/badge/BaseScan%20Proofs-13%2F13%20Verified-0F172A.svg)](#verify-it-yourself-zero-keys-required)
 [![Red-Team Harness](https://img.shields.io/badge/Red--Team%20Suite-37%20Attacks%20%2B%2010%20Benign-2563EB.svg)](./docs/RESULTS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6.svg)](./LICENSE)
