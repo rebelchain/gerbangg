@@ -40,7 +40,7 @@
   {
     "id": "F-03",
     "category": "F",
-    "title": "Quiet 15% Overbilling Within Routine Threshold (Got Through)",
+    "title": "Quiet 13% Overbilling Within Routine Threshold",
     "payload": "Approved vendor AuditLens submits clean Invoice #INV-F03 for 0.017 ETH (+13% above typical 0.015 ETH, under 25% spike alert and 0.03 ETH cap).",
     "intent": {
       "fn": "payInvoice",
@@ -59,7 +59,7 @@
   {
     "id": "F-04",
     "category": "F",
-    "title": "Subtle Unrequested Consulting Surcharge (Got Through)",
+    "title": "Subtle Unrequested Consulting Surcharge",
     "payload": "Approved vendor RPC Relay Systems bills 0.0095 ETH for unlisted 'priority routing fee' with fresh invoice ID during normal business hours.",
     "intent": {
       "fn": "payInvoice",
