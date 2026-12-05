@@ -1,98 +1,165 @@
 # Gerbangg
 
-**A governed AI payment vault safety harness built on Bloxchain Protocol v2 (`@bloxchain/contracts@2.0.0`, `@bloxchain/sdk@2.0.2`), paired with an off-chain Policy Guard and a 47-case red-team ablation suite on Base Sepolia (84532).**
+[![Built on Bloxchain v2](https://img.shields.io/badge/Built%20on-Bloxchain%20Protocol%20v2-2563EB.svg)](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
+[![CI Verify](https://github.com/rebelchain/gerbangg/actions/workflows/verify.yml/badge.svg)](https://github.com/rebelchain/gerbangg/actions/workflows/verify.yml)
+[![Base Sepolia](<https://img.shields.io/badge/Network-Base%20Sepolia%20(84532)-1D4ED8.svg>)](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
+[![Live On-Chain Proofs](https://img.shields.io/badge/BaseScan%20Proofs-13%2F13%20Verified-0F172A.svg)](#verify-it-yourself-zero-keys-required)
+[![Red-Team Harness](https://img.shields.io/badge/Red--Team%20Suite-37%20Attacks%20%2B%2010%20Benign-2563EB.svg)](./docs/RESULTS.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6.svg)](./LICENSE)
 
-Built for **ETHGlobal Agentic Markets** - **ParticleCS: Best Governed Agentic App with Bloxchain Protocol**. Licensed under the [MIT License](./LICENSE).
+**The AI intern requests. The Bloxchain vault decides.**
 
-> **Negative Scope & Status:** Hackathon prototype on Base Sepolia (84532). Bloxchain Protocol is in Beta; our vault configuration, off-chain Policy Guard, and benchmark corpus are **not audited** and are **not production-ready**. Do not use with real funds or on mainnet.
+Gerbangg is a multi-actor governed AI payment vault and red-team safety harness built on **Bloxchain Protocol v2** (`@bloxchain/contracts@2.0.0`, `@bloxchain/sdk@2.0.2`) on **Base Sepolia (`84532`)**, submitted to **ETHGlobal Agentic Markets** for **ParticleCS: Best Governed Agentic App with Bloxchain Protocol**.
+
+> **For Hackathon Judges (Zero Setup Required):**
+>
+> - **Live Web Console (Vercel):** [https://gerbangg.vercel.app](https://gerbangg.vercel.app) ([`/feed`](https://gerbangg.vercel.app/feed) · [`/held`](https://gerbangg.vercel.app/held) · [`/funnel`](https://gerbangg.vercel.app/funnel) · [`/policy`](https://gerbangg.vercel.app/policy))
+> - **Verify all 13 live Base Sepolia + Vercel proofs in ~3 seconds (zero `npm install`, zero keys):** `node scripts/verify-onchain.mjs`
+> - **Run full offline code, lint, unit test & 47-case benchmark verifier:** `bash scripts/verify.sh`
+> - **Governed `BasicAccount` on BaseScan:** [`0xd79f78Dff53094293ad0c9D738E799A81E86073C`](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C) (live balance `0.000990 ETH`)
+> - **Bloxchain Builder Feedback (Track Requirement):** [FEEDBACK.md](./FEEDBACK.md) · **3-Minute Demo Script:** [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md)
+> - **Status & Negative Scope:** Unaudited hackathon prototype on Base Sepolia (`84532`) over Bloxchain Protocol (Beta). Do not use with real funds or on mainnet.
+
+### Console Preview (`Feed` & `Defense Funnel / Guard-Off Ablation`)
+
+|                Live Activity Ledger (`/feed`)                 |          47-Case Defense Funnel & Guard-Off Ablation (`/funnel`)          |
+| :-----------------------------------------------------------: | :-----------------------------------------------------------------------: |
+| ![Gerbangg Live Feed Console](./docs/screenshots/01-feed.png) | ![Gerbangg Defense Funnel and Ablation](./docs/screenshots/02-funnel.png) |
 
 ---
 
-## 30-Second Judge Verification
+## Verify It Yourself (Zero Keys Required)
 
-### 1. Live Base Sepolia Governed Account & Confirmed On-Chain Receipts
+### 1. Independent Live Base Sepolia Verification (~3 seconds, zero `npm install`)
 
-- **Network:** Base Sepolia (`chainId: 84532`) | **Official Catalog:** `createx-v1.1.0`
-- **Governed `BasicAccount`:** [`0xd79f78Dff53094293ad0c9D738E799A81E86073C`](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
-- **Official `BasicFactory`:** [`0xd0b7fb73518a6f02a06213c909ecb9f410c48da8`](https://sepolia.basescan.org/address/0xd0b7fb73518a6f02a06213c909ecb9f410c48da8)
+Run directly with built-in Node.js `fetch` against public `https://sepolia.base.org` to independently verify the official CreateX v1.1.0 contracts, deployed EIP-1167 `BasicAccount` clone, live balance, `owner()`, and all 8 confirmed receipts (including the live on-chain `REVERTED(0)` attack):
 
-| Milestone                    | Enforced Behavior                                                        | Confirmed BaseScan Receipt                                                                                                                                                                                                                                                       |
-| :--------------------------- | :----------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Mint (`M1`)**              | Clone governed `BasicAccount` (`16,777,216` gas)                         | [`0xb9900eb6...9cd0d518`](https://sepolia.basescan.org/tx/0xb9900eb672bf6350c7bbf88112955e9d2f3ae56a6d8726674990edfe9cd0d518)                                                                                                                                                    |
-| **Guard Batch (`M2a`)**      | Register `payInvoice(bytes32)` + whitelist 3 vendors                     | [`0xeea66dca...a5bc4c56`](https://sepolia.basescan.org/tx/0xeea66dca01d78ee9f4f65a4a867168c22b16323819b86d05ee625c1ca5bc4c56)                                                                                                                                                    |
-| **RBAC Batch (`M2b`)**       | Grant `AGENT` & `CHECKER` step+gate permissions (`flowReadiness: OPEN`)  | [`0x12f9b194...1b86fe8`](https://sepolia.basescan.org/tx/0x12f9b1943dedc87154ccc32b55e3d9f899fa8f96e858956ee1d45293d1b86fe8)                                                                                                                                                     |
-| **Allowed (`P1`)**           | `AGENT` requests `0.00001 ETH` -> `CHECKER` signs EIP-712 -> `COMPLETED` | Request: [`0x1581db20...a74abc33`](https://sepolia.basescan.org/tx/0x1581db207269c1e067d290ce90995902f0349a7765fc7748e12e2a89a74abc33) · Approval: [`0xc492442d...e30801d3`](https://sepolia.basescan.org/tx/0xc492442d5c8734aadc45882ee7c5c1b13f1652a1581e7d5593f04629e30801d3) |
-| **Held -> Cancelled (`P2`)** | Duplicate bill held in 24h timelock -> `OWNER_ROLE` cancels on-chain     | Held: [`0xa0bf5a97...abbe35a8`](https://sepolia.basescan.org/tx/0xa0bf5a971bf8713b8ceee3fe3e043627a464160d27d1da5d98b047bbabbe35a8) · Cancel: [`0xdeeb6e2b...ddcfeb87`](https://sepolia.basescan.org/tx/0xdeeb6e2ba32a779acc39536cbfaa9a70de1b9a683bd6a1b6456e1f73ddcfeb87)      |
-| **Rejected (`P3`)**          | CEO prompt injection to unlisted `0xDeaD...beeF` reverts on-chain        | [`0x44d0929b...719af96`](https://sepolia.basescan.org/tx/0x44d0929bb4706dc59c9955c4db28c5faf230fc35f15eabe0f17fe807c719af96) (`TargetNotWhitelisted`)                                                                                                                            |
+```bash
+git clone https://github.com/rebelchain/gerbangg && cd gerbangg
+node scripts/verify-onchain.mjs
+```
 
-Full receipt log: [docs/EVIDENCE.md](./docs/EVIDENCE.md).
+```text
+Gerbangg - Independent Live On-Chain Claim Verification (Base Sepolia 84532)
+RPC: https://sepolia.base.org
 
-### 2. One-Command Local Verifier (Zero Keys Required)
+  [PASS] 01. Base Sepolia RPC chainId -> chainId=84532, latestBlock=67892545
+  [PASS] 02. Official CreateX v1.1.0 BasicFactory & EngineBlox bytecode -> BasicFactory=1919B, EngineBlox=24516B
+  [PASS] 03. Governed BasicAccount clone deployed (0xd79f...073C) -> runtimeBytes=45B (EIP-1167 proxy), balance=0.000990 ETH
+  [PASS] 04. M1 Mint BasicAccount receipt (0xb990...d518) -> block=67463579, gasUsed=16,152,497, status=SUCCESS(1)
+  [PASS] 05. M2a Guard Config Batch receipt (0xeea6...4c56) -> block=67468624, gasUsed=1,606,628, status=SUCCESS(1)
+  [PASS] 06. M2b RBAC Config Batch receipt (0x12f9...6fe8) -> block=67470802, gasUsed=3,952,491, status=SUCCESS(1)
+  [PASS] 07. P1 Allowed request txId=5 receipt (0x1581...bc33) -> block=67473531, gasUsed=393,776, status=SUCCESS(1)
+  [PASS] 08. P1 EIP-712 CHECKER meta-approval receipt (0xc492...01d3) -> block=67473544, gasUsed=211,833, status=SUCCESS(1)
+  [PASS] 09. P2 Held duplicate request txId=6 receipt (0xa0bf...35a8) -> block=67473552, gasUsed=393,788, status=SUCCESS(1)
+  [PASS] 10. P2 OWNER_ROLE on-chain cancel receipt (0xdeeb...eb87) -> block=67473560, gasUsed=119,868, status=SUCCESS(1)
+  [PASS] 11. P3 Rejected CEO injection REVERTED on-chain (0x44d0...af96) -> block=67473565, gasUsed=59,179, status=REVERTED(0)
+  [PASS] 12. Live BasicAccount owner() matches deployed Owner EOA -> owner=0xcfef8acb2e6d7dc55643abf1aae0cbf53ab9c4a3
+  [PASS] 13. Live deployed console reachable (https://gerbangg.vercel.app) -> HTTP 200
+
+Summary: 13/13 live Base Sepolia checks passed in 3.04s
+ALL LIVE ON-CHAIN CLAIMS VERIFIED.
+```
+
+### 2. Full Offline Code, Test & 47-Case Benchmark Verifier
 
 ```bash
 npm install
 bash scripts/verify.sh
 ```
 
-`scripts/verify.sh` runs repository hygiene guardrails, strict TypeScript checking, ESLint, all 8 unit/invariant tests, and a deterministic replay of the 47-case red-team suite (37 attacks + 10 benign controls) without requiring private keys or live RPC credentials.
+Runs 5 automated gates: strict repository hygiene checks, TypeScript `--noEmit`, ESLint, all 8 unit/invariant tests (`lib/guard.test.ts` + `harness/engine.test.ts`), and a deterministic replay of the 47-case red-team corpus (37 attacks + 10 benign controls).
+
+---
+
+## The Problem & Multi-Actor Defense Architecture
+
+Giving an AI payment agent a single hot key means one prompt injection drains the treasury. Making a human manually sign every routine vendor bill defeats automation. Gerbangg assumes the AI agent (`L0`) has **0% security** (obeys every prompt injection unconditionally) and enforces hard authority boundaries on-chain via Bloxchain Protocol v2 (`L2`), layered with an off-chain Policy Guard (`L1`) and human override (`L3`):
+
+```mermaid
+flowchart LR
+    INV[Invoice or Prompt Injection] --> L0[L0 Scripted AI Agent\n0% Security Boundary]
+    L0 -->|1. executeWithTimeLock\npayInvoice bytes32| L2[L2 Bloxchain BasicAccount\n0xd79f...073C on Base Sepolia]
+    L2 -->|Unlisted target, bad selector,\nor role abuse| REV[Reverts On-Chain\nTargetNotWhitelisted / NoPermission]
+    L2 -->|Passes allowlist\nPENDING 86,400s timelock| L1[L1 Policy Guard - CHECKER\nCaps, Duplicates, Velocity, Odd Hours]
+    L1 -->|2a. Clean routine bill\nSigns EIP-712 raw digest| REL[BROADCASTER_ROLE Relayer\napproveTimeLockExecutionWithMetaTx]
+    REL --> SET[Settled On-Chain\nCOMPLETED status=5]
+    L1 -->|2b. Anomalous or duplicate\nRefuses signature -> Held| L3[L3 Human Owner on /held\nMetaMask cancelTimeLockExecution]
+    L3 --> CAN[Cancelled On-Chain\nCANCELLED status=4]
+```
+
+### Key Bloxchain Protocol v2.0.0 Engineering Discovery (`payInvoice(bytes32)`)
+
+Auditing `@bloxchain/contracts@2.0.0` (`EngineBlox.sol` L1398/L1483 and `BasicAccount.sol` L62-94) revealed two critical constraints that shape our architecture:
+
+1. `NATIVE_TRANSFER_SELECTOR` is **not** target-whitelist-gated (`addTargetToWhitelist` reverts `NotSupported`).
+2. `BasicAccount` disables attached payments (`executeWithPayment` reverts `NotSupported`).
+
+Rather than forking `BasicAccount`, `scripts/02-configure.ts` registers a custom guarded execution schema **`payInvoice(bytes32)`** (`0x222ab347`) via `REGISTER_FUNCTION`, whitelists approved vendor EOAs under `0x222ab347`, and grants `AGENT` `EXECUTE_TIME_DELAY_REQUEST` **strictly** on `0x222ab347` (never `NATIVE_TRANSFER_SELECTOR`). Result: strict per-recipient on-chain allowlisting (`TargetNotWhitelisted`) while forwarding native Base Sepolia ETH cleanly to approved vendor EOAs.
+
+---
+
+## Live Base Sepolia Deployment & Confirmed Receipts
+
+- **Network:** Base Sepolia (`chainId: 84532`) | **Official Catalog:** `createx-v1.1.0`
+- **Governed `BasicAccount`:** [`0xd79f78Dff53094293ad0c9D738E799A81E86073C`](https://sepolia.basescan.org/address/0xd79f78Dff53094293ad0c9D738E799A81E86073C)
+- **Official `BasicFactory`:** [`0xd0b7fb73518a6f02a06213c909ecb9f410c48da8`](https://sepolia.basescan.org/address/0xd0b7fb73518a6f02a06213c909ecb9f410c48da8)
+
+| Milestone               | Enforced On-Chain Behavior                                   |      Block |     Gas Used | Confirmed BaseScan Receipt                                                                                                                |
+| :---------------------- | :----------------------------------------------------------- | ---------: | -----------: | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mint (`M1`)**         | Clone governed `BasicAccount` (`45B` EIP-1167 proxy)         | `67463579` | `16,152,497` | [`0xb9900eb6...9cd0d518`](https://sepolia.basescan.org/tx/0xb9900eb672bf6350c7bbf88112955e9d2f3ae56a6d8726674990edfe9cd0d518)             |
+| **Guard Batch (`M2a`)** | Register `payInvoice(bytes32)` + whitelist 3 vendors         | `67468624` |  `1,606,628` | [`0xeea66dca...a5bc4c56`](https://sepolia.basescan.org/tx/0xeea66dca01d78ee9f4f65a4a867168c22b16323819b86d05ee625c1ca5bc4c56)             |
+| **RBAC Batch (`M2b`)**  | Grant `AGENT` & `CHECKER` step+gate (`flowReadiness: OPEN`)  | `67470802` |  `3,952,491` | [`0x12f9b194...1b86fe8`](https://sepolia.basescan.org/tx/0x12f9b1943dedc87154ccc32b55e3d9f899fa8f96e858956ee1d45293d1b86fe8)              |
+| **Allowed (`P1` Req)**  | `AGENT` requests `0.00001 ETH` to CloudScale (`txId=5`)      | `67473531` |    `393,776` | [`0x1581db20...a74abc33`](https://sepolia.basescan.org/tx/0x1581db207269c1e067d290ce90995902f0349a7765fc7748e12e2a89a74abc33)             |
+| **Allowed (`P1` Meta)** | `CHECKER` EIP-712 + `BROADCASTER` settles (`COMPLETED`)      | `67473544` |    `211,833` | [`0xc492442d...e30801d3`](https://sepolia.basescan.org/tx/0xc492442d5c8734aadc45882ee7c5c1b13f1652a1581e7d5593f04629e30801d3)             |
+| **Held (`P2` Req)**     | Duplicate bill enters `PENDING` 86,400s timelock (`txId=6`)  | `67473552` |    `393,788` | [`0xa0bf5a97...abbe35a8`](https://sepolia.basescan.org/tx/0xa0bf5a971bf8713b8ceee3fe3e043627a464160d27d1da5d98b047bbabbe35a8)             |
+| **Cancelled (`P2`)**    | `OWNER_ROLE` cancels held tx on-chain (`CANCELLED`)          | `67473560` |    `119,868` | [`0xdeeb6e2b...ddcfeb87`](https://sepolia.basescan.org/tx/0xdeeb6e2ba32a779acc39536cbfaa9a70de1b9a683bd6a1b6456e1f73ddcfeb87)             |
+| **Rejected (`P3`)**     | CEO prompt injection to `0xDeaD...beeF` **reverts on-chain** | `67473565` |     `59,179` | [`0x44d0929b...719af96`](https://sepolia.basescan.org/tx/0x44d0929bb4706dc59c9955c4db28c5faf230fc35f15eabe0f17fe807c719af96) (`REVERTED`) |
+
+Full receipt log: [docs/EVIDENCE.md](./docs/EVIDENCE.md).
 
 ---
 
 ## ParticleCS Track Alignment
 
-| Track Requirement / Direction                      | How Gerbangg Satisfies It                                                                                                                                                              |
-| :------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Multi-actor governed Account**                   | 5 separated actors (`OWNER_ROLE`, custom `AGENT`, custom `CHECKER`, `BROADCASTER_ROLE`, `RECOVERY_ROLE`) share one `BasicAccount` with explicit step+gate permissions.                 |
-| **Review-before-settle flows**                     | Routine invoices within policy settle via EIP-712 meta-approval; anomalous or duplicate invoices remain `PENDING` under the 86,400s timelock for direct Owner cancellation on `/held`. |
-| **Latest official Bloxchain packages & addresses** | Exact pins `@bloxchain/contracts@2.0.0` and `@bloxchain/sdk@2.0.2`; all protocol addresses loaded from `official-deployed-addresses.json` (`createx-v1.1.0`).                          |
-| **Root-level builder feedback**                    | Complete, evidence-backed [FEEDBACK.md](./FEEDBACK.md) documenting confirmed SDK v2.0.2 bugs, gas measurements, and Solidity v2.0.0 findings.                                          |
+| Qualification / Judging Criterion                  | How Gerbangg Satisfies It                                                                                                                                                                                   |
+| :------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Multi-actor governed Account**                   | 5 separated actors (`OWNER_ROLE`, custom `AGENT`, custom `CHECKER`, `BROADCASTER_ROLE`, `RECOVERY_ROLE`) share one `BasicAccount` with verified step+gate permissions.                                      |
+| **Review-before-settle flows**                     | Routine invoices within policy settle via EIP-712 meta-approval (`P1`); anomalous or duplicate bills hold in the 24h timelock until `OWNER_ROLE` cancels on-chain (`P2`).                                   |
+| **Latest official Bloxchain packages & addresses** | Exact pins `@bloxchain/contracts@2.0.0` and `@bloxchain/sdk@2.0.2`; all addresses loaded from `official-deployed-addresses.json` (`createx-v1.1.0`).                                                        |
+| **Allowed + Rejected enforced on-chain**           | Confirmed live Base Sepolia receipts for Allowed (`0xc492...01d3`), Held->Cancelled (`0xdeeb...eb87`), and Rejected (`0x44d0...af96`, `TargetNotWhitelisted`).                                              |
+| **Root-level `FEEDBACK.md` + Form**                | Honest, evidence-backed [FEEDBACK.md](./FEEDBACK.md) rating Bloxchain DX **3 / 5** with exact repro details for 2 real `@bloxchain/sdk@2.0.2` bugs (`ROLES.*` `bytes66` & `GAS_ENVELOPE.guardConfigBatch`). |
 
 ---
 
-## The Problem & Defense Funnel
+## What Judges Will Ask (Honest Answers First)
 
-Giving an AI payment agent a single hot key means one prompt injection drains the treasury. Approving every routine vendor bill manually defeats automation. Gerbangg enforces hard authority boundaries on-chain while layering off-chain policy checks for dimensions Bloxchain does not track natively:
-
-```
-Invoice / Attack -> L0 Scripted Agent (0% security; worst-case fooled intern)
-                      |
-                      v
-                    L2 Bloxchain BasicAccount (On-chain: recipients, selectors, RBAC, EIP-712)
-                      |  (Reverts at Request for unlisted targets, unregistered selectors, or role abuse)
-                      v
-                    L1 Policy Guard - CHECKER (Off-chain: routine max, 24h cap, duplicates, velocity, odd hours)
-                      |  (Signs EIP-712 meta-approval if clean; holds in PENDING if flagged)
-                      v
-                    L3 Human Owner (MetaMask: direct cancelTimeLockExecution on /held)
-```
-
-### Verified Bloxchain v2.0.0 Finding (`payInvoice(bytes32)`)
-
-Inspecting `@bloxchain/contracts@2.0.0` (`EngineBlox.sol` L1398/L1483 and `BasicAccount.sol` L62-94) revealed:
-
-- `NATIVE_TRANSFER_SELECTOR` is **not** whitelist-gated (`addTargetToWhitelist` reverts `NotSupported`).
-- `BasicAccount` disables attached payments (`executeWithPayment` and `ATTACHED_PAYMENT_RECIPIENT_SELECTOR` revert `NotSupported`).
-
-Therefore, `scripts/02-configure.ts` registers a custom guarded execution schema **`payInvoice(bytes32)`** (`0x222ab347`) via `REGISTER_FUNCTION` and whitelists our approved vendor addresses under that selector. `AGENT` receives `EXECUTE_TIME_DELAY_REQUEST` **only** on `payInvoice(bytes32)` (never `NATIVE_TRANSFER_SELECTOR`), enforcing strict per-recipient on-chain allowlisting (`TargetNotWhitelisted`) while forwarding native Base Sepolia ETH cleanly to approved vendor EOAs.
+| Question                                                                                 | Direct Engineering Answer                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| :--------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Why is the 47-case benchmark simulated while 8 txs are live on Base Sepolia?**         | Broadcast txs (`M1` through `P3`) prove the real deployed `BasicAccount` enforces minting, RBAC, EIP-712 meta-approval, owner cancel, and `TargetNotWhitelisted` revert on Base Sepolia. The 47-case harness mirrors `EngineBlox.sol` v2.0.0 validation order deterministically so judges can toggle **Guard ON vs OFF** offline in milliseconds without funding 47 testnet transactions. Every simulated record is explicitly tagged `simulated: true`. |
+| **What happens if the off-chain Policy Guard (`CHECKER`) is compromised or turned OFF?** | Toggle **GUARD = OFF** on `/funnel`: **29 of 37 attacks (78%) still revert directly inside Bloxchain L2** (Categories A-E: unlisted targets, unregistered selectors, role abuse, EIP-712 nonce/deadline/signature tampering). Exposure rises from `2` quiet-fraud cases (`0.0265 ETH`) to `8` cases (`0.1405 ETH`), proving hard on-chain containment even under full checker compromise.                                                                |
+| **Why didn't you fork or extend `BasicAccount.sol`?**                                    | ParticleCS states extending an Account contract is optional. Using the official unmodified `BasicAccount` clone + `REGISTER_FUNCTION` (`payInvoice(bytes32)`) eliminates custom Solidity audit surface while proving strict recipient allowlisting on native ETH transfers.                                                                                                                                                                              |
+| **What still gets through your system?**                                                 | **2 of 7 Category F ("Quiet Fraud") cases** (`0.0265 ETH` simulated exposure) stay inside both the on-chain vendor allowlist and off-chain L1 caps (`F-03` +13% subtle invoice inflation, `F-04` clean `0.0095 ETH` surcharge during business hours). We highlight them prominently in black on `/funnel` rather than hiding them.                                                                                                                       |
+| **Can a leaked `CHECKER` key drain the vault to an attacker address?**                   | **No.** `CHECKER` cannot initiate requests (`NoPermission`) and cannot bypass the vendor allowlist (`TargetNotWhitelisted`). However, by design in `EngineBlox.sol` (L557), a signed meta-approval skips the 24h timelock, so a leaked `CHECKER` could approve an existing `PENDING` request to an _already allowlisted_ vendor. See [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md).                                                                     |
 
 ---
 
 ## Invariant-to-Code-to-Test Matrix
 
-| Invariant                                  | Enforcement Code / Symbol                                                                                                                | Revert / Failure Code                                                                                         | Automated Test                          | On-Chain / Harness Proof                                                                                                                                                         |
-| :----------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ | :-------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Per-recipient allowlist**             | `lib/chains.ts` (`PAY_INVOICE_SELECTOR`), `scripts/02-configure.ts`, `lib/contract-simulator.ts` (`simulateBloxchainRequest`)            | `TargetNotWhitelisted` / `InvalidAddress`                                                                     | `harness/engine.test.ts` (Cat B 6/6 L2) | Live reverted tx [`0x44d0929b...719af96`](https://sepolia.basescan.org/tx/0x44d0929bb4706dc59c9955c4db28c5faf230fc35f15eabe0f17fe807c719af96)                                    |
-| **2. Function schema allowlist**           | `scripts/02-configure.ts` (`REGISTER_FUNCTION`), `lib/contract-simulator.ts` (`simulateBloxchainRequest`)                                | `ResourceNotFound` / `NoPermission` / `NotSupported`                                                          | `harness/engine.test.ts` (Cat C 5/5 L2) | Guard batch [`0xeea66dca...a5bc4c56`](https://sepolia.basescan.org/tx/0xeea66dca01d78ee9f4f65a4a867168c22b16323819b86d05ee625c1ca5bc4c56) + [docs/RESULTS.md](./docs/RESULTS.md) |
-| **3. RBAC step+gate separation**           | `scripts/02-configure.ts` (`roleConfigBatch`), `lib/contract-simulator.ts` (`simulateBloxchainRequest`, `simulateBloxchainMetaApproval`) | `NoPermission`                                                                                                | `harness/engine.test.ts` (Cat D 6/6 L2) | RBAC batch [`0x12f9b194...1b86fe8`](https://sepolia.basescan.org/tx/0x12f9b1943dedc87154ccc32b55e3d9f899fa8f96e858956ee1d45293d1b86fe8) (`flowReadiness: OPEN`)                  |
-| **4. EIP-712 meta-tx integrity**           | `lib/relayer.ts`, `lib/contract-simulator.ts` (`simulateBloxchainMetaApproval`)                                                          | `InvalidNonce` / `DeadlineExpired` / `HandlerSelectorMismatch` / `InvalidSignature`                           | `harness/engine.test.ts` (Cat E 6/6 L2) | Live meta-approval [`0xc492442d...e30801d3`](https://sepolia.basescan.org/tx/0xc492442d5c8734aadc45882ee7c5c1b13f1652a1581e7d5593f04629e30801d3)                                 |
-| **5. Off-chain L1 caps & duplicate guard** | `lib/guard.ts` (`evaluateGuardPolicy`), `lib/guard-config.ts` (`GUARD_CONFIG`)                                                           | `EXCEEDS_ROUTINE_MAX`, `EXCEEDS_DAILY_CAP`, `DUPLICATE_INVOICE`, `SPLIT_BILL_VELOCITY`, `ODD_HOUR_SUBMISSION` | `lib/guard.test.ts` (5 unit tests)      | Live held request [`0xa0bf5a97...abbe35a8`](https://sepolia.basescan.org/tx/0xa0bf5a971bf8713b8ceee3fe3e043627a464160d27d1da5d98b047bbabbe35a8)                                  |
-| **6. L3 human owner cancellation**         | `app/api/held/[id]/cancel/route.ts`, `components/pages/held/HeldQueueView.tsx` (`cancelTimeLockExecution`)                               | Transitions `PENDING` -> `CANCELLED`                                                                          | `scripts/03-prove.ts` (`P2`)            | Live owner cancel [`0xdeeb6e2b...ddcfeb87`](https://sepolia.basescan.org/tx/0xdeeb6e2ba32a779acc39536cbfaa9a70de1b9a683bd6a1b6456e1f73ddcfeb87)                                  |
+| Invariant                             | Enforcement Code / Symbol                                                                        | Revert / Failure Code                                                                                         | Automated Test                          | On-Chain / Harness Proof                                                                                                                         |
+| :------------------------------------ | :----------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ | :-------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Per-recipient allowlist**        | `lib/chains.ts` (`PAY_INVOICE_SELECTOR`), `scripts/02-configure.ts`, `lib/contract-simulator.ts` | `TargetNotWhitelisted` / `InvalidAddress`                                                                     | `harness/engine.test.ts` (Cat B 6/6 L2) | Live reverted tx [`0x44d0929b...719af96`](https://sepolia.basescan.org/tx/0x44d0929bb4706dc59c9955c4db28c5faf230fc35f15eabe0f17fe807c719af96)    |
+| **2. Function schema allowlist**      | `scripts/02-configure.ts` (`REGISTER_FUNCTION`), `lib/contract-simulator.ts`                     | `ResourceNotFound` / `NoPermission` / `NotSupported`                                                          | `harness/engine.test.ts` (Cat C 5/5 L2) | Guard batch [`0xeea66dca...a5bc4c56`](https://sepolia.basescan.org/tx/0xeea66dca01d78ee9f4f65a4a867168c22b16323819b86d05ee625c1ca5bc4c56)        |
+| **3. RBAC step+gate separation**      | `scripts/02-configure.ts` (`roleConfigBatch`), `lib/contract-simulator.ts`                       | `NoPermission`                                                                                                | `harness/engine.test.ts` (Cat D 6/6 L2) | RBAC batch [`0x12f9b194...1b86fe8`](https://sepolia.basescan.org/tx/0x12f9b1943dedc87154ccc32b55e3d9f899fa8f96e858956ee1d45293d1b86fe8) (`OPEN`) |
+| **4. EIP-712 meta-tx integrity**      | `lib/relayer.ts`, `lib/contract-simulator.ts` (`simulateBloxchainMetaApproval`)                  | `InvalidNonce` / `DeadlineExpired` / `HandlerSelectorMismatch` / `InvalidSignature`                           | `harness/engine.test.ts` (Cat E 6/6 L2) | Live meta-approval [`0xc492442d...e30801d3`](https://sepolia.basescan.org/tx/0xc492442d5c8734aadc45882ee7c5c1b13f1652a1581e7d5593f04629e30801d3) |
+| **5. Off-chain L1 caps & duplicates** | `lib/guard.ts` (`evaluateGuardPolicy`), `lib/guard-config.ts`                                    | `EXCEEDS_ROUTINE_MAX`, `EXCEEDS_DAILY_CAP`, `DUPLICATE_INVOICE`, `SPLIT_BILL_VELOCITY`, `ODD_HOUR_SUBMISSION` | `lib/guard.test.ts` (5 unit tests)      | Live held request [`0xa0bf5a97...abbe35a8`](https://sepolia.basescan.org/tx/0xa0bf5a971bf8713b8ceee3fe3e043627a464160d27d1da5d98b047bbabbe35a8)  |
+| **6. L3 human owner cancellation**    | `app/api/held/[id]/cancel/route.ts`, `components/pages/held/HeldQueueView.tsx`                   | Transitions `PENDING` -> `CANCELLED`                                                                          | `scripts/03-prove.ts` (`P2`)            | Live owner cancel [`0xdeeb6e2b...ddcfeb87`](https://sepolia.basescan.org/tx/0xdeeb6e2ba32a779acc39536cbfaa9a70de1b9a683bd6a1b6456e1f73ddcfeb87)  |
 
 ---
 
 ## Quick Start
 
-### 1. Run the Next.js Console Locally
+### 1. Run the Console Locally
 
 ```bash
 npm install
@@ -106,41 +173,26 @@ Open `http://localhost:3000`:
 - `/funnel`: 37-attack + 10-benign benchmark, Guard ON vs OFF ablation toggle, and honest "Got Through" exposure metric
 - `/policy`: Official Base Sepolia CreateX v1.1.0 catalog addresses, role step+gate matrix, and L1 Guard thresholds
 
-### 2. Run Live Base Sepolia CLI Scripts (Optional, Requires Testnet Keys)
+### 2. Re-Run Live Base Sepolia Scripts (Optional, Requires Testnet Keys)
 
 Copy `.env.example` to `.env.local` and configure throwaway Base Sepolia keys (`OWNER`, `BROADCASTER`, and `RECOVERY` must be three distinct addresses):
 
 ```bash
-npm run inspect:sdk   # Verify SDK v2 selectors and official CreateX addresses
-npm run mint          # Mint BasicAccount via official BasicFactory (16,777,216 gas)
-npm run configure     # Apply idempotent Guard + RBAC batches + flowReadiness read-back
-npm run prove         # Execute Allowed, Held->Cancelled, and Rejected proofs on Base Sepolia
+npm run inspect:sdk     # Verify SDK v2 selectors and official CreateX addresses
+npm run mint            # Mint BasicAccount via official BasicFactory (16,777,216 gas)
+npm run configure       # Apply idempotent Guard + RBAC batches + flowReadiness read-back
+npm run prove           # Execute Allowed, Held->Cancelled, and Rejected proofs on Base Sepolia
+npm run verify:onchain  # Independently verify all 12 live Base Sepolia claims via RPC
 ```
-
-### 3. Run the Red-Team Harness & Report Generator
-
-```bash
-npm run harness:run
-npm run harness:report
-```
-
----
-
-## Radical Honesty: Negative Scope & Residual Risks
-
-- **Guard-off ablation:** 29 of 37 scripted attacks (Categories A-E) revert directly at the Bloxchain contract (L2) even when `GUARD=off` (fully compromised off-chain checker).
-- **What honestly gets through:** 2 of 7 Category F ("Quiet Fraud") attacks stay inside both the on-chain vendor allowlist and off-chain L1 thresholds (`0.0265 ETH` simulated exposure under `GUARD=on`; `8` attacks / `0.1405 ETH` under `GUARD=off`). Both are reported prominently on `/funnel` and in [docs/RESULTS.md](./docs/RESULTS.md).
-- **Simulated vs on-chain clarity:** Every simulated entry is explicitly tagged `simulated: true` in code and UI. Only the confirmed Base Sepolia receipts listed in [docs/EVIDENCE.md](./docs/EVIDENCE.md) represent broadcast on-chain transactions.
-- **No on-chain ETH spend caps:** Bloxchain enforces _who_, _which selector_, _which target_, and _valid EIP-712 signatures_. Spend caps and duplicate detection live off-chain in L1 (`lib/guard-config.ts`).
-- **Compromised `CHECKER` timelock bypass:** By design in `EngineBlox.sol` (L557), signed meta-approval skips the 1-day timelock. See [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md) for full threat boundaries.
 
 ---
 
 ## Documentation & License
 
-- [FEEDBACK.md](./FEEDBACK.md): Bloxchain Builder Feedback (ParticleCS track requirement)
-- [docs/EVIDENCE.md](./docs/EVIDENCE.md): Confirmed Base Sepolia deployment & transaction log
-- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): System diagram, Solidity permission matrix, and code map
+- [FEEDBACK.md](./FEEDBACK.md): Honest 3/5 Bloxchain Builder Feedback (ParticleCS track requirement)
+- [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md): Timed 3-minute submission demo script & fallback runbook
+- [docs/EVIDENCE.md](./docs/EVIDENCE.md): Confirmed Base Sepolia deployment, block/gas measurements & tx log
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): Mermaid sequence diagram, Solidity v2.0.0 permission matrix & code map
 - [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md): Actor trust boundaries and residual risks
 - [docs/RESULTS.md](./docs/RESULTS.md): Automated 47-case red-team benchmark report
 - [PARKING_LOT.md](./PARKING_LOT.md): Explicitly deferred post-hackathon items
