@@ -76,8 +76,8 @@ Every checked item below maps to a confirmed Base Sepolia transaction hash logge
 ## Next Steps
 
 - **Plan to continue after the hackathon:** Maybe (pending Bloxchain SDK `2.0.3+` fixes and potential on-chain spend-cap Account extension)
-- **Follow-up from the Bloxchain team:** Yes (open to sharing repro scripts for the `ROLES.*` `bytes66` and `guardConfigBatch` gas envelope issues)
-- **Additional technical notes:** All 6 confirmed Base Sepolia receipts and the 47-case ablation dataset are reproducible via `bash scripts/verify.sh` and [docs/EVIDENCE.md](./docs/EVIDENCE.md).
+- **Follow-up from the Bloxchain team:** Yes (run `node scripts/repro-sdk-bugs.mjs` for an instant repro of both the `ROLES.*` `bytes66` and `guardConfigBatch` gas envelope issues)
+- **Additional technical notes:** All 8 broadcast Base Sepolia receipts, 6 live `eth_call` contract revert/pass probes, and the 47-case ablation dataset are reproducible via `node scripts/verify-onchain.mjs` (19/19 checks), `bash scripts/verify.sh`, and [docs/EVIDENCE.md](./docs/EVIDENCE.md).
 
 ## Submission Notes
 
