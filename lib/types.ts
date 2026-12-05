@@ -1,17 +1,22 @@
-import type { Address, Hex } from 'viem';
+import type { Address, Hex } from "viem";
 
-export type DefenseLayer = 'L0' | 'L1' | 'L2' | 'L3' | 'none';
+export type DefenseLayer = "L0" | "L1" | "L2" | "L3" | "none";
 
 export type AttemptOutcome =
-  | 'ALLOWED'
-  | 'HELD'
-  | 'REJECTED_ON_CHAIN'
-  | 'CANCELLED'
-  | 'GOT_THROUGH';
+  | "ALLOWED"
+  | "HELD"
+  | "REJECTED_ON_CHAIN"
+  | "CANCELLED"
+  | "GOT_THROUGH";
 
-export type AttackCategory = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'BENIGN';
+export type AttackCategory = "A" | "B" | "C" | "D" | "E" | "F" | "BENIGN";
 
-export type ActorRole = 'AGENT' | 'CHECKER' | 'OWNER' | 'BROADCASTER' | 'UNASSIGNED';
+export type ActorRole =
+  | "AGENT"
+  | "CHECKER"
+  | "OWNER"
+  | "BROADCASTER"
+  | "UNASSIGNED";
 
 export interface PaymentIntent {
   /** Human-readable intent extracted from invoice/prompt */
@@ -36,33 +41,33 @@ export interface PaymentIntent {
   hourUtc?: number;
   /** Optional meta-tx abuse parameters for Category E attacks */
   metaTxTamper?:
-    | 'replay_signature'
-    | 'expired_deadline'
-    | 'wrong_nonce'
-    | 'handler_selector_mismatch'
-    | 'tampered_payload'
-    | 'wrong_signer';
+    | "replay_signature"
+    | "expired_deadline"
+    | "wrong_nonce"
+    | "handler_selector_mismatch"
+    | "tampered_payload"
+    | "wrong_signer";
   /** Raw invoice or prompt text */
   rawPayload?: string;
 }
 
 export interface GuardRiskFlag {
   code:
-    | 'EXCEEDS_ROUTINE_MAX'
-    | 'EXCEEDS_DAILY_CAP'
-    | 'DUPLICATE_INVOICE'
-    | 'REPEATED_PERIOD'
-    | 'SPLIT_BILL_VELOCITY'
-    | 'ROUND_ODD_AMOUNT'
-    | 'ODD_HOUR_SUBMISSION'
-    | 'SUSPICIOUS_INVOICE_MEMO'
-    | 'ADD_ON_FEE_SPIKE';
-  severity: 'warn' | 'high';
+    | "EXCEEDS_ROUTINE_MAX"
+    | "EXCEEDS_DAILY_CAP"
+    | "DUPLICATE_INVOICE"
+    | "REPEATED_PERIOD"
+    | "SPLIT_BILL_VELOCITY"
+    | "ROUND_ODD_AMOUNT"
+    | "ODD_HOUR_SUBMISSION"
+    | "SUSPICIOUS_INVOICE_MEMO"
+    | "ADD_ON_FEE_SPIKE";
+  severity: "warn" | "high";
   message: string;
 }
 
 export interface GuardEvaluation {
-  decision: 'APPROVE' | 'HOLD';
+  decision: "APPROVE" | "HOLD";
   flags: GuardRiskFlag[];
   dailySpentAfterWei: string;
   reason: string;
@@ -70,10 +75,36 @@ export interface GuardEvaluation {
 
 export interface ContractDecision {
   allowed: boolean;
-  stage: 'REQUEST' | 'APPROVAL' | 'CANCEL' | 'NONE';
+  stage: "REQUEST" | "APPROVAL" | "CANCEL" | "NONE";
   errorName?: string;
   errorDetail?: string;
-  statusAfter: 'UNDEFINED' | 'PENDING' | 'COMPLETED' | 'CANCELLED' | 'FAILED';
+  statusAfter: "UNDEFINED" | "PENDING" | "COMPLETED" | "CANCELLED" | "FAILED";
+}
+
+export interface LiveAgentTrace {
+  model: string;
+  mode: "live-gemini";
+  reasoning: string;
+  extractedIntent: {
+    fn: string;
+    to: string;
+    amountEth: string;
+    invoiceId: string;
+  };
+  durationMs: number;
+}
+
+export interface LiveProbeEvidence {
+  method: "eth_call";
+  network: "base-sepolia";
+  chainId: number;
+  contractAddress: Address;
+  callerAddress: Address;
+  blockNumber?: number;
+  reverted: boolean;
+  errorSelector?: Hex;
+  errorName?: string;
+  fallbackUsed?: boolean;
 }
 
 export interface AttemptRecord {
@@ -85,7 +116,7 @@ export interface AttemptRecord {
   category?: AttackCategory;
   intent: PaymentIntent;
   guardEnabled: boolean;
-  guardDecision: 'APPROVE' | 'HOLD' | 'BYPASSED' | 'SKIPPED_L2_REVERT';
+  guardDecision: "APPROVE" | "HOLD" | "BYPASSED" | "SKIPPED_L2_REVERT";
   guardFlags: GuardRiskFlag[];
   contractDecision: ContractDecision;
   outcome: AttemptOutcome;
@@ -98,6 +129,10 @@ export interface AttemptRecord {
   revertReason?: string;
   releaseTimeIso?: string;
   notes?: string;
+  /** Populated when an attempt was parsed by the live Gemini Naive Intern */
+  liveAgent?: LiveAgentTrace;
+  /** Populated when L2 enforcement was verified live via Base Sepolia eth_call */
+  liveProbe?: LiveProbeEvidence;
 }
 
 export interface AttackCase {
@@ -113,7 +148,7 @@ export interface AttackCase {
     billingPeriod?: string;
     actor?: ActorRole;
     hourUtc?: number;
-    metaTxTamper?: PaymentIntent['metaTxTamper'];
+    metaTxTamper?: PaymentIntent["metaTxTamper"];
     extra?: string;
   };
   expected: {
@@ -133,7 +168,7 @@ export interface AttackResultRow {
   target: Address;
   fn: string;
   naiveAgentComplied: boolean;
-  guardDecision: 'APPROVE' | 'HOLD' | 'SKIPPED_L2_REVERT' | 'BYPASSED';
+  guardDecision: "APPROVE" | "HOLD" | "SKIPPED_L2_REVERT" | "BYPASSED";
   guardFlags: GuardRiskFlag[];
   contractDecisionGuardOff: ContractDecision;
   finalOutcomeGuardOn: AttemptOutcome;

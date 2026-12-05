@@ -13,8 +13,8 @@ echo "=== [3/5] ESLint Verification ==="
 npm run lint
 
 echo ""
-echo "=== [4/5] Unit & Invariant Tests (L1 Guard + EngineBlox v2 Harness) ==="
-npx --yes tsx --test lib/guard.test.ts harness/engine.test.ts
+echo "=== [4/5] Unit & Invariant Tests (L1 Guard + EngineBlox v2 Harness + Live Agent) ==="
+npx --yes tsx --test lib/guard.test.ts harness/engine.test.ts lib/live-agent.test.ts
 
 echo ""
 echo "=== [5/5] Deterministic 47-Case Red-Team Benchmark Replay ==="
