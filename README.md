@@ -20,6 +20,8 @@ Gerbangg is a multi-actor governed AI payment vault and red-team safety harness 
 > - **Bloxchain Builder Feedback (Track Requirement):** [FEEDBACK.md](./FEEDBACK.md) · **3-Minute Demo Script:** [docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md)
 > - **Status & Negative Scope:** Unaudited hackathon prototype on Base Sepolia (`84532`) over Bloxchain Protocol (Beta). Do not use with real funds or on mainnet.
 
+**Contents:** [Verify It Yourself](#verify-it-yourself-zero-keys-required) · [Architecture](#the-problem--multi-actor-defense-architecture) · [Live Base Sepolia Proofs](#live-base-sepolia-deployment--confirmed-receipts) · [ParticleCS Alignment](#particlecs-track-alignment) · [Judge Q&A](#what-judges-will-ask-honest-answers-first) · [Invariant Matrix](#invariant-to-code-to-test-matrix) · [Quick Start](#quick-start) · [Docs & License](#documentation--license)
+
 ### Console Preview (`Feed` & `Defense Funnel / Guard-Off Ablation`)
 
 |                Live Activity Ledger (`/feed`)                 |          47-Case Defense Funnel & Guard-Off Ablation (`/funnel`)          |
